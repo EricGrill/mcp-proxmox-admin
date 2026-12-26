@@ -30,14 +30,14 @@ An MCP (Model Context Protocol) server that enables Claude to manage your Proxmo
 ## Quick Start
 
 ```bash
-# Install globally
-npm install -g mcp-proxmox-admin
-
-# Or run directly with npx
-npx mcp-proxmox-admin
+git clone https://github.com/EricGrill/mcp-proxmox-admin.git
+cd mcp-proxmox-admin
+npm install && npm run build
 ```
 
-Add to your Claude Desktop config and start managing your Proxmox cluster:
+The package is not published on npm, so build it from source.
+
+Add it to your [Claude Desktop config](#claude-desktop-setup) and start managing your Proxmox cluster:
 
 > "Show me all running VMs on my Proxmox cluster"
 
@@ -111,8 +111,8 @@ Add to your Claude Desktop config:
 {
   "mcpServers": {
     "proxmox": {
-      "command": "npx",
-      "args": ["mcp-proxmox-admin"],
+      "command": "node",
+      "args": ["/path/to/mcp-proxmox-admin/dist/index.js"],
       "env": {
         "PROXMOX_HOST": "192.168.1.100",
         "PROXMOX_API_TOKEN_ID": "user@pam!mytoken",
